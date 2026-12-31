@@ -100,3 +100,11 @@ html[data-tema="gelap"] footer{background:linear-gradient(160deg,#0b2e1a,#14532d
 footer b{color:#fff}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.menu-grid a{transition:none}.menu-grid a:hover{transform:none}}
+
+/* Papan Info Madrasah (Beranda) */
+.papan-info{margin-top:1.75rem}
+.pengumuman{background:var(--kartu,#fff);border:1px solid var(--garis,#e5e0d0);border-left:5px solid #b8860b;border-radius:14px;padding:1rem 1.1rem;margin:.85rem 0;box-shadow:0 2px 10px rgba(20,83,45,.07)}
+.pengumuman h3{margin:.15rem 0 .4rem;color:var(--hijau,#14532d)}
+.pengumuman p{margin:.3rem 0}
+.pengumuman-tanggal{font-size:.85em;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:#b8860b;margin:0}
+.pengumuman-contoh{border-left-style:dashed;opacity:.85}
