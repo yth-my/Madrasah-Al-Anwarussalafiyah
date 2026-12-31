@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jadwal Pelajaran — Madrasah Al Anwarussalafiyah</title>
-<meta name="description" content="Jadwal pelajaran Madrasah Al Anwarussalafiyah Sabtu sampai Kamis Kelas 1A, 1B, 2, 3, 4, dan 5.">
+<title>Pelajaran per Tahap — Madrasah Al Anwarussalafiyah</title>
+<meta name="description" content="Pelajaran yang santri Madrasah Al Anwarussalafiyah pelajari di tiap tahap, berurutan dari Kelas 1 sampai Kelas 5.">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="apple-touch-icon" href="logo.svg">
 <meta name="theme-color" content="#14532d">
@@ -25,7 +25,7 @@
   <button class="tombol-icon" id="tombol-menu" type="button" aria-label="Menu" title="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="menu-dropdown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg><span>Menu</span></button>
   <button class="tombol-icon tombol-atur" id="tombol-atur" type="button" aria-label="Pengaturan" title="Pengaturan" aria-haspopup="true" aria-expanded="false" aria-controls="panel-atur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="sr">Pengaturan</span></button>
   <a class="tombol-icon" href="login-wali.html" aria-label="Login Wali" title="Login Wali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg><span>Login</span></a>
-  <nav class="dropdown" id="menu-dropdown" aria-label="Menu utama" hidden><a href="index.html">Beranda</a><a href="profil.html">Profil</a><a href="pengurus.html">Pengurus & Guru</a><a href="jadwal.html" class="aktif" aria-current="page">Jadwal Pelajaran</a><a href="siswa.html">Siswa</a><a href="ppdb.html">PPDB</a><a href="login-wali.html">Login Wali</a><a href="kontak.html">Kontak</a></nav>
+  <nav class="dropdown" id="menu-dropdown" aria-label="Menu utama" hidden><a href="index.html">Beranda</a><a href="profil.html">Profil</a><a href="pengurus.html">Pengurus & Guru</a><a href="jadwal.html" class="aktif" aria-current="page">Pelajaran</a><a href="siswa.html">Siswa</a><a href="ppdb.html">PPDB</a><a href="login-wali.html">Login Wali</a><a href="kontak.html">Kontak</a></nav>
   <div class="dropdown panel-atur" id="panel-atur" role="group" aria-label="Pengaturan tampilan" hidden>
     <h2 class="judul-atur">Pengaturan</h2>
     <p class="label-atur">Mode tampilan</p>
@@ -40,30 +40,42 @@
 <main>
 
 <section id="pelajaran">
-  <h2>Jadwal Pelajaran</h2>
-  <p class="sub">Jadwal pelajaran Madrasah Diniyah Al-Anwarussalafiyah tahun pelajaran 1447–1448 H. / 2026–2027 M., Sabtu sampai Kamis.</p>
-  <div class="tabs" id="tabKelas"></div>
-  <table><thead><tr><th>Hari</th><th>Pelajaran</th><th>Guru Pengajar</th></tr></thead><tbody id="isiPelajaran"></tbody></table>
+  <h2>Pelajaran per Tahap</h2>
+  <p class="sub">Pelajaran yang santri pelajari di tiap tahap Madrasah Diniyah Al-Anwarussalafiyah, ditampilkan berurutan dari Kelas 1 sampai Kelas 5. Tahun pelajaran 1447–1448 H. / 2026–2027 M.</p>
+
+  <div class="kartu tahap">
+    <h3>Kelas 1 <span class="tahap-ket">1A dan 1B</span></h3>
+    <p class="sub tahap-sub">Pelajaran Kelas 1A dan 1B sama.</p>
+    <ul class="daftar-pelajaran"><li>BTQ</li><li>Bahasa Arab</li><li>Tarikh</li><li>Akhlaq</li><li>Tauhid</li><li>Fiqih</li></ul>
+  </div>
+
+  <div class="kartu tahap">
+    <h3>Kelas 2</h3>
+    <ul class="daftar-pelajaran"><li>Al-Qur'an</li><li>BTQ</li><li>Fiqih</li><li>Bahasa Arab</li><li>Tauhid</li><li>Tarikh</li><li>Akhlaq</li></ul>
+  </div>
+
+  <div class="kartu tahap">
+    <h3>Kelas 3</h3>
+    <ul class="daftar-pelajaran"><li>Al-Qur'an</li><li>Tajwid</li><li>Tauhid</li><li>Fiqih</li><li>Akhlaq</li><li>Tarikh</li><li>Bahasa Arab</li><li>Shorof</li></ul>
+    <p class="catatan">Bahan ajar yang ada di Drive madrasah untuk tahap ini antara lain Fiqih Kelas III.</p>
+  </div>
+
+  <div class="kartu tahap">
+    <h3>Kelas 4</h3>
+    <ul class="daftar-pelajaran"><li>Al-Qur'an</li><li>Tajwid</li><li>Tauhid</li><li>Fiqih</li><li>Akhlaq</li><li>Tarikh</li><li>Hadits</li><li>Bahasa Arab</li><li>Nahwu</li><li>Shorof</li></ul>
+  </div>
+
+  <div class="kartu tahap">
+    <h3>Kelas 5</h3>
+    <ul class="daftar-pelajaran"><li>Al-Qur'an</li><li>Tajwid</li><li>Tauhid</li><li>Fiqih</li><li>Akhlaq</li><li>Tarikh</li><li>Hadits</li><li>Bahasa Arab</li><li>Nahwu</li><li>Shorof</li></ul>
+  </div>
+
   <p class="catatan">Bahan ajar di Drive madrasah antara lain: Buku Pelajaran Madrasah, Fiqih Kelas III, Aqidatul Awam Nadzom, Akhlaq MD Al-Anwar Salafiyah, Huruf Angka, lagu dan nadzom santri.</p>
 </section>
 
 </main>
 <footer><b>Madrasah Al Anwarussalafiyah</b><br>Menuntut ilmu agama dengan adab, berpegang pada kitab para ulama salaf.</footer>
 
-<script>
-var PELAJARAN = {"Kelas 1A": [["Sabtu", "BTQ, B. Arab", "Bu Eka"], ["Ahad", "BTQ, Tarikh", "Bu Eka"], ["Senin", "BTQ, Tarikh", "Bu Eka"], ["Selasa", "BTQ, Akhlaq", "Bu Lia"], ["Rabu", "BTQ, Tauhid", "Bu Lia"], ["Kamis", "BTQ, Fiqih", "Bu Lia"]], "Kelas 1B": [["Sabtu", "BTQ, Akhlaq", "Bu Atikah"], ["Ahad", "BTQ, B. Arab", "Bu Atikah"], ["Senin", "BTQ, Fiqih", "Bu Atikah"], ["Selasa", "BTQ, Tarikh", "Bu Diyah"], ["Rabu", "BTQ, Fiqih", "Bu Diyah"], ["Kamis", "BTQ, Tauhid", "Bu Diyah"]], "Kelas 2": [["Sabtu", "Al-Qur'an, Fiqih", "Bu Yeyen"], ["Ahad", "BTQ, B. Arab", "Bu Yeyen"], ["Senin", "Al-Qur'an, Tauhid", "Bu Yeyen"], ["Selasa", "BTQ, Fiqih", "Bu Hj. Yuyun"], ["Rabu", "Al-Qur'an, Tarikh", "Bu Hj. Yuyun"], ["Kamis", "BTQ, Akhlaq", "Bu Hj. Yuyun"]], "Kelas 3": [["Sabtu", "Tauhid, Shorof", "Ust. Ahmad Hasan"], ["Ahad", "Shorof, B. Arab", "Ust. Ahmad Hasan"], ["Senin", "Fiqih, B. Arab", "Ust. Ahmad Hasan"], ["Selasa", "Tajwid, Al-Qur'an", "Bu Milah"], ["Rabu", "Tarikh, Al-Qur'an", "Bu Milah"], ["Kamis", "Akhlaq, Al-Qur'an", "Bu Milah"]], "Kelas 4": [["Sabtu", "Tauhid, Ahlaq", "Ust. Budi"], ["Ahad", "Shorof, Fiqih", "Ust. Anas"], ["Senin", "Tarikh, Tarikh", "Ust. Anas"], ["Selasa", "Al-Qur'an, Tajwid", "Ust. Ayip"], ["Rabu", "Hadits, Hadits", "Ust. Ayip"], ["Kamis", "B. Arab, Nahwu", "H. Abu Bakar"]], "Kelas 5": [["Sabtu", "Al-Qur'an, Tajwid", "Ust. Abdulloh"], ["Ahad", "Shorof, Shorof", "Ust. Abdulloh"], ["Senin", "B. Arab, B. Arab", "H. Abu Bakar"], ["Selasa", "Akhlaq, Hadits", "Ust. Muslih"], ["Rabu", "Tauhid, Tarikh", "Ust. Muslih"], ["Kamis", "Nahwu, Fiqih", "Ust. Muslih"]]};
-
-var tabKelas=document.getElementById('tabKelas'), isi=document.getElementById('isiPelajaran');
-function tampilKelas(k){
-  isi.innerHTML=PELAJARAN[k].map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';}).join('');
-  Array.prototype.forEach.call(tabKelas.children,function(b){b.classList.toggle('aktif',b.dataset.k===k);});
-}
-Object.keys(PELAJARAN).forEach(function(k){
-  var b=document.createElement('button');b.textContent=k;b.dataset.k=k;
-  b.onclick=function(){tampilKelas(k);};tabKelas.appendChild(b);
-});
-tampilKelas('Kelas 1A');
-</script>
 <script src="app.js" defer></script>
 </body>
 </html>

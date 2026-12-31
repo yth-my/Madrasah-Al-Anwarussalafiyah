@@ -8,7 +8,7 @@ Halaman web profil **Madrasah Al Anwarussalafiyah**, lembaga pendidikan Islam sa
 
 - **Profil madrasah** — visi, misi, dan kegiatan santri
 - **Pengurus & jajaran guru** — susunan pengurus dan guru (Kepala Madrasah Ustdh. Zainul Millah dan guru pengajar dari jadwal resmi)
-- **Pelajaran tiap kelas** — jadwal resmi Sabtu–Kamis Kelas 1A, 1B, 2, 3, 4, 5 beserta guru pengajarnya (sumber: Jadwal Pelajaran.pdf di Drive madrasah)
+- **Pelajaran per tahap** — pelajaran yang santri pelajari di tiap tahap, berurutan Kelas 1 (1A dan 1B sama) sampai Kelas 5, tanpa jadwal per hari (sumber: Jadwal Pelajaran.pdf di Drive madrasah)
 - **Jumlah siswa** — 246 siswa tahun pelajaran 2026–2027 (Kelas 1A 45, 1B 42, Kelas 2 39, Kelas 3 47, Kelas 4 41, Kelas 5 32); hanya jumlahnya yang ditampilkan, tanpa daftar nama
 - **Juara kelas** — template juara 1, 2, 3 per kelas (1A, 1B, 2, 3, 4, 5), nama diisi pengelola saat pengumuman
 - **Info PPDB** — syarat pendaftaran santri baru

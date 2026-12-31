@@ -72,10 +72,11 @@ ul{margin:6px 0;padding-left:20px}
 .menu-grid p{margin:0;font-size:.92rem;color:var(--redup)}
 .placeholder{border:1.5px dashed var(--emas);background:#fffaf0;color:#7c6410;border-radius:12px;padding:12px 14px;font-size:.93rem}
 html[data-tema="gelap"] .placeholder{background:#2a2410;color:var(--emas-terang)}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
-.tabs button{border:1px solid var(--hijau);background:var(--kartu);color:var(--hijau);font:inherit;font-weight:700;padding:9px 16px;border-radius:999px;cursor:pointer;font-size:.95rem;min-height:44px}
-.tabs button.aktif{background:var(--hijau);color:#fff}
-html[data-tema="gelap"] .tabs button.aktif{background:#166534}
+.tahap h3{font-size:1.12rem}
+.tahap-ket{font-size:.85rem;font-weight:600;color:var(--redup)}
+.tahap-sub{margin:0 0 10px}
+.daftar-pelajaran{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:4px 0 0;padding:0}
+.daftar-pelajaran li{border:1px solid var(--garis);background:var(--latar);color:var(--teks);font-weight:600;font-size:.95rem;padding:8px 14px;border-radius:999px}
 
 /* Tabel tetap utuh di HP: kolom menyusut rapi, tidak ada yang disembunyikan */
 table{width:100%;border-collapse:collapse;background:var(--kartu);border:1px solid var(--garis);border-radius:14px;overflow:hidden;box-shadow:var(--bayangan)}
