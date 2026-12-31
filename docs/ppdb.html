@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPDB — Madrasah Al Anwarussalafiyah</title>
+<meta name="description" content="Info PPDB dan formulir pendaftaran online Madrasah Al Anwarussalafiyah.">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="apple-touch-icon" href="logo.svg">
+<meta name="theme-color" content="#14532d">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="kecil">
+  <img class="logo" src="logo.svg" alt="Logo Madrasah Al Anwarussalafiyah" width="76" height="76">
+  <p class="arab">مَدْرَسَةُ الْأَنْوَارِ السَّلَفِيَّة</p>
+  <h1>Madrasah Al Anwarussalafiyah</h1>
+  <p>Menuntut ilmu agama dengan adab, berpegang pada kitab para ulama salaf.</p>
+</header>
+<nav>
+  <a href="index.html">Beranda</a><a href="profil.html">Profil</a><a href="pengurus.html">Pengurus & Guru</a><a href="jadwal.html">Jadwal Pelajaran</a><a href="siswa.html">Siswa</a><a href="ppdb.html" class="aktif">PPDB</a><a href="login-wali.html">Login Wali</a><a href="kontak.html">Kontak</a>
+</nav>
+<main>
+
+<section id="ppdb">
+  <h2>Info PPDB</h2>
+  <p class="sub">Penerimaan Peserta Didik Baru (santri baru).</p>
+  <div class="kartu"><h3>Syarat Pendaftaran</h3><ul>
+    <li>Fotokopi Kartu Keluarga (KK)</li>
+    <li>Fotokopi Akta Kelahiran</li>
+    <li>Pas foto santri</li>
+    <li>Mengisi formulir pendaftaran</li>
+  </ul></div>
+  <div class="kartu"><h3>Administrasi Tahun Ajaran 1447–1448 H. / 2026–2027 M.</h3><ul>
+    <li>Uang pendaftaran: Rp20.000</li>
+    <li>Perlengkapan (bangunan): Rp25.000 / tahun</li>
+    <li>Syahriyah (SPP): Rp15.000 / bulan, dibayar selambat-lambatnya tanggal 10 tiap bulan</li>
+    <li>Baju batik: ukuran S / M / L / XL / XXL (biaya menyusul info pengelola)</li>
+  </ul><p class="catatan">Pembayaran lain: semester ganjil, semester genap, kitab/batik, akhir sanah, perlengkapan, rapot/ijazah.</p></div>
+</section>
+
+<section id="daftar">
+  <h2>Formulir Pendaftaran Online</h2>
+  <p class="sub">Isi formulir ini, lalu kirim ke pengelola madrasah melalui WhatsApp.</p>
+  <div class="kartu">
+    <label for="fNama">Nama lengkap santri *</label><input id="fNama" autocomplete="name">
+    <label for="fLahir">Tempat, tanggal lahir</label><input id="fLahir" placeholder="Contoh: Subang, 7 Oktober 2020">
+    <label for="fJK">Jenis kelamin</label>
+    <select id="fJK"><option>Laki-laki</option><option>Perempuan</option></select>
+    <label for="fKelas">Kelas tujuan</label>
+    <select id="fKelas"><option>Kelas 1</option><option>Kelas 2</option><option>Kelas 3</option><option>Kelas 4</option><option>Kelas 5</option></select>
+    <label for="fOrtu">Nama orang tua / wali *</label><input id="fOrtu">
+    <label for="fAlamat">Alamat</label><textarea id="fAlamat" rows="2"></textarea>
+    <label for="fWA">Nomor WhatsApp orang tua / wali *</label><input id="fWA" inputmode="tel" placeholder="08xxxxxxxxxx">
+    <label for="fCatatan">Catatan</label><textarea id="fCatatan" rows="2"></textarea>
+    <button class="btn" id="btnKirim">Kirim via WhatsApp</button>
+    <button class="btn emas" id="btnSalin" type="button">Salin Isi Formulir</button>
+    <p class="catatan" id="statusForm">Halaman ini statis (GitHub Pages) sehingga formulir tidak tersimpan di server; isi formulir diteruskan sebagai pesan WhatsApp ke pengelola, atau disalin untuk dikirim manual.</p>
+  </div>
+</section>
+
+</main>
+<footer><b>Madrasah Al Anwarussalafiyah</b><br>Menuntut ilmu agama dengan adab, berpegang pada kitab para ulama salaf.</footer>
+
+<script>
+// Nomor WhatsApp pengelola (format 62...), isi bila sudah ada:
+var WA_PENGELOLA = "";
+
+function isiFormulir(){
+  var v=function(id){return document.getElementById(id).value.trim();};
+  if(!v('fNama')||!v('fOrtu')||!v('fWA')){alert('Nama santri, nama orang tua/wali, dan nomor WhatsApp wajib diisi.');return null;}
+  return 'Assalamu\'alaikum, saya mendaftarkan santri baru di Madrasah Al Anwarussalafiyah.\n\n'
+    +'Nama santri: '+v('fNama')+'\nTempat, tanggal lahir: '+v('fLahir')+'\nJenis kelamin: '+v('fJK')
+    +'\nKelas tujuan: '+v('fKelas')+'\nNama orang tua/wali: '+v('fOrtu')+'\nAlamat: '+v('fAlamat')
+    +'\nNomor WhatsApp: '+v('fWA')+'\nCatatan: '+v('fCatatan');
+}
+document.getElementById('btnKirim').onclick=function(){
+  var teks=isiFormulir(); if(!teks) return;
+  if(WA_PENGELOLA){ window.open('https://wa.me/'+WA_PENGELOLA+'?text='+encodeURIComponent(teks),'_blank'); }
+  else{
+    document.getElementById('statusForm').textContent='Nomor WhatsApp pengelola belum diisi di halaman ini. Gunakan tombol Salin Isi Formulir, lalu kirim manual ke pengelola madrasah.';
+    salin(teks);
+  }
+};
+function salin(teks){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(teks).then(function(){
+      document.getElementById('statusForm').textContent='Isi formulir tersalin. Tempelkan ke WhatsApp pengelola madrasah untuk mengirim pendaftaran.';
+    });
+  }
+}
+
+
+document.getElementById('btnSalin').onclick=function(){var t=isiFormulir(); if(t) salin(t);};
+
+</script>
+</body>
+</html>

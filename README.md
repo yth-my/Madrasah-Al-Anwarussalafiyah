@@ -18,9 +18,9 @@ Halaman web profil **Madrasah Al Anwarussalafiyah**, lembaga pendidikan Islam sa
 
 ## Catatan pengelola
 
-- Sumber halaman: `docs/index.html` (satu berkas, tanpa server).
-- Nomor WhatsApp pengelola diisi pada variabel `WA_PENGELOLA` di dalam `docs/index.html` (format `62...`) agar tombol "Kirim via WhatsApp" langsung menuju nomor tersebut.
+- Sumber halaman: folder `docs/` dipisah per menu — `index.html` (Beranda), `profil.html`, `pengurus.html`, `jadwal.html`, `siswa.html`, `ppdb.html`, `login-wali.html`, `kontak.html`, dengan `style.css` dan `logo.svg` bersama (tanpa server).
+- Nomor WhatsApp pengelola diisi pada variabel `WA_PENGELOLA` di dalam `docs/ppdb.html` (format `62...`) agar tombol "Kirim via WhatsApp" langsung menuju nomor tersebut.
 - Alamat, kepala madrasah, guru, jadwal, dan biaya PPDB mengikuti file Drive madrasah (Jadwal Pelajaran.pdf, Formulir Pendaftaran, Kartu Syahriah). Nomor WhatsApp/email dan susunan pengurus lain masih placeholder.
 - Repo ini adalah satu-satunya rumah halaman madrasah (ruang Muse sudah dihapus atas arahan pengelola, fokus di GitHub).
 - GitHub Pages: Settings → Pages → Source: Deploy from a branch → Branch `main`, folder `/docs`.
-- Login wali: buat spreadsheet data wali & pembayaran di akun pengelola (jangan publik), pasang Code Login Wali di Apps Script-nya, deploy sebagai Aplikasi web, lalu isi URL `/exec` ke variabel `URL_LOGIN_WALI` di `docs/index.html`. Data siswa/pembayaran asli tidak pernah dimuat di repo publik ini.
+- Login wali: buat spreadsheet data wali & pembayaran di akun pengelola (jangan publik), pasang Code Login Wali di Apps Script-nya, deploy sebagai Aplikasi web, lalu isi URL `/exec` ke variabel `URL_LOGIN_WALI` di `docs/login-wali.html`. Data siswa/pembayaran asli tidak pernah dimuat di repo publik ini.

@@ -3,49 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Madrasah Al Anwarussalafiyah</title>
+<title>Beranda — Madrasah Al Anwarussalafiyah</title>
 <meta name="description" content="Profil Madrasah Al Anwarussalafiyah: pengurus dan jajaran guru, pelajaran Kelas 1–5, jumlah siswa, info PPDB dan formulir pendaftaran online.">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="apple-touch-icon" href="logo.svg">
 <meta name="theme-color" content="#14532d">
-<style>
-:root{--hijau:#14532d;--hijau2:#166534;--emas:#c9a227;--latar:#f7f5ee;--kartu:#fff;--teks:#1f2937;--redup:#6b7280;--garis:#e5e0cf}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--latar);color:var(--teks);line-height:1.55}
-header{background:linear-gradient(160deg,var(--hijau),var(--hijau2));color:#fff;padding:30px 18px 26px;text-align:center}
-header .logo{width:132px;height:132px;display:block;margin:0 auto 10px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
-header .arab{font-size:1.5rem;color:#f3d97b;margin:0 0 6px}
-header h1{margin:0;font-size:1.65rem;line-height:1.25}
-header p{margin:8px auto 0;max-width:560px;color:#d9f2e2;font-size:.95rem}
-nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--garis);display:flex;gap:4px;overflow-x:auto;padding:8px 10px}
-nav a{flex:0 0 auto;color:var(--hijau);text-decoration:none;font-weight:600;font-size:.9rem;padding:7px 12px;border-radius:999px}
-nav a:hover{background:#e9f5ec}
-main{max-width:860px;margin:0 auto;padding:18px 14px 90px}
-section{margin:0 0 26px}
-h2{color:var(--hijau);font-size:1.25rem;margin:0 0 4px;border-bottom:3px solid var(--emas);display:inline-block;padding-bottom:3px}
-.sub{color:var(--redup);margin:6px 0 14px;font-size:.92rem}
-.kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:14px;padding:16px;margin:0 0 12px}
-.kartu h3{margin:0 0 6px;color:var(--hijau);font-size:1.02rem}
-.kartu p,.kartu li{font-size:.95rem}
-ul{margin:6px 0;padding-left:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.placeholder{border:1.5px dashed var(--emas);background:#fffaf0;color:#7c6410;border-radius:10px;padding:10px 12px;font-size:.92rem}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
-.tabs button{border:1px solid var(--hijau);background:#fff;color:var(--hijau);font-weight:700;padding:9px 16px;border-radius:999px;cursor:pointer;font-size:.95rem}
-.tabs button.aktif{background:var(--hijau);color:#fff}
-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--garis);border-radius:12px;overflow:hidden}
-th,td{text-align:left;padding:10px 12px;font-size:.93rem;border-bottom:1px solid var(--garis);vertical-align:top}
-th{background:#e9f5ec;color:var(--hijau)}
-tr:last-child td{border-bottom:none}
-label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
-input,select,textarea{width:100%;padding:11px;border:1px solid #cfd4c9;border-radius:10px;font:inherit;background:#fff}
-.btn{display:inline-block;border:none;background:var(--hijau);color:#fff;font-weight:700;padding:13px 20px;border-radius:12px;cursor:pointer;font-size:1rem;margin-top:16px}
-.btn.emas{background:var(--emas);color:#2b2100}
-.catatan{font-size:.88rem;color:var(--redup);margin-top:10px}
-footer{background:var(--hijau);color:#d9f2e2;text-align:center;padding:22px 14px;font-size:.9rem}
-footer b{color:#fff}
-@media(max-width:560px){th:nth-child(3),td:nth-child(3){display:none}header h1{font-size:1.4rem}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
@@ -55,214 +18,29 @@ footer b{color:#fff}
   <p>Menuntut ilmu agama dengan adab, berpegang pada kitab para ulama salaf.</p>
 </header>
 <nav>
-  <a href="#profil">Profil</a><a href="#pengurus">Pengurus &amp; Guru</a><a href="#pelajaran">Pelajaran</a><a href="#siswa">Siswa</a><a href="#juara">Juara Kelas</a><a href="#ppdb">PPDB</a><a href="#daftar">Daftar Online</a><a href="#kontak">Kontak</a><a href="#login-wali">Login Wali</a>
+  <a href="index.html" class="aktif">Beranda</a><a href="profil.html">Profil</a><a href="pengurus.html">Pengurus & Guru</a><a href="jadwal.html">Jadwal Pelajaran</a><a href="siswa.html">Siswa</a><a href="ppdb.html">PPDB</a><a href="login-wali.html">Login Wali</a><a href="kontak.html">Kontak</a>
 </nav>
 <main>
 
-<section id="profil">
-  <h2>Profil Madrasah</h2>
+<section id="beranda">
+  <h2>Selamat Datang</h2>
   <p class="sub">Lembaga pendidikan Islam salafiyah untuk santri putra dan putri.</p>
   <div class="kartu">
     <p>Madrasah Al Anwarussalafiyah adalah lembaga pendidikan Islam salafiyah yang membimbing santri mempelajari Al-Qur'an dan ilmu-ilmu agama melalui kitab kuning, dengan penekanan pada adab, akhlak, dan pengamalan ilmu dalam kehidupan sehari-hari.</p>
+    <p>Madrasah Diniyah Al-Anwarussalafiyah, Yayasan Pondok Pesantren Assalafiyah.<br>Jln. Masjid Jami’ Quraisy, Desa Tanjungsari Timur, Kec. Cikaum, Kab. Subang.</p>
   </div>
-  <div class="grid">
-    <div class="kartu"><h3>Visi</h3><p>Terwujudnya santri yang beriman, berilmu, berakhlak mulia, dan bermanfaat bagi umat.</p></div>
-    <div class="kartu"><h3>Misi</h3><ul>
-      <li>Menyelenggarakan pembelajaran Al-Qur'an dan kitab kuning secara bertahap.</li>
-      <li>Menanamkan adab dan akhlak mulia dalam keseharian santri.</li>
-      <li>Membiasakan ibadah, dzikir, dan amaliah Ahlussunnah wal Jama'ah.</li>
-      <li>Menyiapkan santri agar mampu melanjutkan ke jenjang pendidikan yang lebih tinggi.</li>
-    </ul></div>
+  <div class="menu-grid">
+    <a href="profil.html"><h3>Profil</h3><p>Visi, misi, dan kegiatan santri.</p></a>
+    <a href="pengurus.html"><h3>Pengurus &amp; Guru</h3><p>Kepala madrasah dan jajaran guru pengajar.</p></a>
+    <a href="jadwal.html"><h3>Jadwal Pelajaran</h3><p>Jadwal Sabtu–Kamis Kelas 1A, 1B, 2, 3, 4, dan 5.</p></a>
+    <a href="siswa.html"><h3>Siswa</h3><p>Jumlah siswa dan template Juara Kelas.</p></a>
+    <a href="ppdb.html"><h3>PPDB</h3><p>Info penerimaan santri baru dan formulir pendaftaran online.</p></a>
+    <a href="login-wali.html"><h3>Login Wali</h3><p>Cek data santri, iuran bulanan, dan pembayaran lainnya.</p></a>
+    <a href="kontak.html"><h3>Kontak</h3><p>Alamat dan sekretariat madrasah.</p></a>
   </div>
-  <div class="kartu"><h3>Kegiatan Santri</h3><ul>
-    <li>Mengaji Al-Qur'an dan kitab kuning</li>
-    <li>Hafalan surat-surat pendek dan doa harian</li>
-    <li>Praktik ibadah: wudhu, shalat, dan adab keseharian</li>
-    <li>Shalawatan dan peringatan hari besar Islam</li>
-    <li>Ujian semester dan imtihan akhir tahun</li>
-  </ul></div>
-  <div class="kartu"><h3>Alamat</h3><p>Madrasah Diniyah Al-Anwarussalafiyah, Yayasan Pondok Pesantren Assalafiyah.<br>Jln. Masjid Jami’ Quraisy, Desa Tanjungsari Timur, Kec. Cikaum, Kab. Subang.<br>Sekretariat: Jl. Heller Raya Tanjungpura, Tanjungsari Timur, Cikaum – Subang.</p></div>
-</section>
-
-<section id="pengurus">
-  <h2>Pengurus &amp; Jajaran Guru</h2>
-  <p class="sub">Madrasah Diniyah Al-Anwarussalafiyah, Yayasan Pondok Pesantren Assalafiyah.</p>
-  <div class="grid">
-    <div class="kartu"><h3>Kepala Madrasah</h3><p><b>Ustdh. Zainul Millah</b></p></div>
-    <div class="kartu"><h3>Guru Pengajar</h3><ul>
-      <li>Bu Eka — Kelas 1A</li><li>Bu Lia — Kelas 1A</li>
-      <li>Bu Atikah — Kelas 1B</li><li>Bu Diyah — Kelas 1B</li>
-      <li>Bu Yeyen — Kelas 2</li><li>Bu Hj. Yuyun — Kelas 2</li>
-      <li>Ust. Ahmad Hasan — Kelas 3</li><li>Bu Milah — Kelas 3</li>
-      <li>Ust. Budi — Kelas 4</li><li>Ust. Anas — Kelas 4</li>
-      <li>Ust. Ayip — Kelas 4</li><li>H. Abu Bakar — Kelas 4 &amp; 5</li>
-      <li>Ust. Abdulloh — Kelas 5</li><li>Ust. Muslih — Kelas 5</li>
-    </ul></div>
-  </div>
-  <div class="placeholder">Susunan pengurus lainnya belum diisi — akan dilengkapi pengelola.</div>
-</section>
-
-<section id="pelajaran">
-  <h2>Jadwal Pelajaran</h2>
-  <p class="sub">Jadwal pelajaran Madrasah Diniyah Al-Anwarussalafiyah tahun pelajaran 1447–1448 H. / 2026–2027 M., Sabtu sampai Kamis.</p>
-  <div class="tabs" id="tabKelas"></div>
-  <table><thead><tr><th>Hari</th><th>Pelajaran</th><th>Guru Pengajar</th></tr></thead><tbody id="isiPelajaran"></tbody></table>
-  <p class="catatan">Bahan ajar di Drive madrasah antara lain: Buku Pelajaran Madrasah, Fiqih Kelas III, Aqidatul Awam Nadzom, Akhlaq MD Al-Anwar Salafiyah, Huruf Angka, lagu dan nadzom santri.</p>
-</section>
-
-<section id="siswa">
-  <h2>Jumlah Siswa</h2>
-  <p class="sub">Siswa Madrasah Al Anwarussalafiyah tahun pelajaran 2026–2027.</p>
-  <table><thead><tr><th>Kelas</th><th>Jumlah Siswa</th></tr></thead><tbody>
-    <tr><td>Kelas 1A</td><td>45</td></tr>
-    <tr><td>Kelas 1B</td><td>42</td></tr>
-    <tr><td>Kelas 2</td><td>39</td></tr>
-    <tr><td>Kelas 3</td><td>47</td></tr>
-    <tr><td>Kelas 4</td><td>41</td></tr>
-    <tr><td>Kelas 5</td><td>32</td></tr>
-    <tr><td><b>Total</b></td><td><b>246</b></td></tr>
-  </tbody></table>
-</section>
-
-<section id="juara">
-  <h2>Juara Kelas</h2>
-  <p class="sub">Template pengumuman juara kelas Madrasah Al Anwarussalafiyah. Nama juara diisi pengelola saat pengumuman.</p>
-  <div class="grid">
-    <div class="kartu"><h3>Kelas 1A</h3><table><tbody><tr><td><b>Juara 1</b></td><td><span style="color:var(--redup)">Nama juara 1 — diisi pengelola</span></td></tr><tr><td><b>Juara 2</b></td><td><span style="color:var(--redup)">Nama juara 2 — diisi pengelola</span></td></tr><tr><td><b>Juara 3</b></td><td><span style="color:var(--redup)">Nama juara 3 — diisi pengelola</span></td></tr></tbody></table></div>
-    <div class="kartu"><h3>Kelas 1B</h3><table><tbody><tr><td><b>Juara 1</b></td><td><span style="color:var(--redup)">Nama juara 1 — diisi pengelola</span></td></tr><tr><td><b>Juara 2</b></td><td><span style="color:var(--redup)">Nama juara 2 — diisi pengelola</span></td></tr><tr><td><b>Juara 3</b></td><td><span style="color:var(--redup)">Nama juara 3 — diisi pengelola</span></td></tr></tbody></table></div>
-    <div class="kartu"><h3>Kelas 2</h3><table><tbody><tr><td><b>Juara 1</b></td><td><span style="color:var(--redup)">Nama juara 1 — diisi pengelola</span></td></tr><tr><td><b>Juara 2</b></td><td><span style="color:var(--redup)">Nama juara 2 — diisi pengelola</span></td></tr><tr><td><b>Juara 3</b></td><td><span style="color:var(--redup)">Nama juara 3 — diisi pengelola</span></td></tr></tbody></table></div>
-    <div class="kartu"><h3>Kelas 3</h3><table><tbody><tr><td><b>Juara 1</b></td><td><span style="color:var(--redup)">Nama juara 1 — diisi pengelola</span></td></tr><tr><td><b>Juara 2</b></td><td><span style="color:var(--redup)">Nama juara 2 — diisi pengelola</span></td></tr><tr><td><b>Juara 3</b></td><td><span style="color:var(--redup)">Nama juara 3 — diisi pengelola</span></td></tr></tbody></table></div>
-    <div class="kartu"><h3>Kelas 4</h3><table><tbody><tr><td><b>Juara 1</b></td><td><span style="color:var(--redup)">Nama juara 1 — diisi pengelola</span></td></tr><tr><td><b>Juara 2</b></td><td><span style="color:var(--redup)">Nama juara 2 — diisi pengelola</span></td></tr><tr><td><b>Juara 3</b></td><td><span style="color:var(--redup)">Nama juara 3 — diisi pengelola</span></td></tr></tbody></table></div>
-    <div class="kartu"><h3>Kelas 5</h3><table><tbody><tr><td><b>Juara 1</b></td><td><span style="color:var(--redup)">Nama juara 1 — diisi pengelola</span></td></tr><tr><td><b>Juara 2</b></td><td><span style="color:var(--redup)">Nama juara 2 — diisi pengelola</span></td></tr><tr><td><b>Juara 3</b></td><td><span style="color:var(--redup)">Nama juara 3 — diisi pengelola</span></td></tr></tbody></table></div>
-  </div>
-</section>
-
-<section id="ppdb">
-  <h2>Info PPDB</h2>
-  <p class="sub">Penerimaan Peserta Didik Baru (santri baru).</p>
-  <div class="kartu"><h3>Syarat Pendaftaran</h3><ul>
-    <li>Fotokopi Kartu Keluarga (KK)</li>
-    <li>Fotokopi Akta Kelahiran</li>
-    <li>Pas foto santri</li>
-    <li>Mengisi formulir pendaftaran</li>
-  </ul></div>
-  <div class="kartu"><h3>Administrasi Tahun Ajaran 1447–1448 H. / 2026–2027 M.</h3><ul>
-    <li>Uang pendaftaran: Rp20.000</li>
-    <li>Perlengkapan (bangunan): Rp25.000 / tahun</li>
-    <li>Syahriyah (SPP): Rp15.000 / bulan, dibayar selambat-lambatnya tanggal 10 tiap bulan</li>
-    <li>Baju batik: ukuran S / M / L / XL / XXL (biaya menyusul info pengelola)</li>
-  </ul><p class="catatan">Pembayaran lain: semester ganjil, semester genap, kitab/batik, akhir sanah, perlengkapan, rapot/ijazah.</p></div>
-</section>
-
-<section id="daftar">
-  <h2>Formulir Pendaftaran Online</h2>
-  <p class="sub">Isi formulir ini, lalu kirim ke pengelola madrasah melalui WhatsApp.</p>
-  <div class="kartu">
-    <label for="fNama">Nama lengkap santri *</label><input id="fNama" autocomplete="name">
-    <label for="fLahir">Tempat, tanggal lahir</label><input id="fLahir" placeholder="Contoh: Subang, 7 Oktober 2020">
-    <label for="fJK">Jenis kelamin</label>
-    <select id="fJK"><option>Laki-laki</option><option>Perempuan</option></select>
-    <label for="fKelas">Kelas tujuan</label>
-    <select id="fKelas"><option>Kelas 1</option><option>Kelas 2</option><option>Kelas 3</option><option>Kelas 4</option><option>Kelas 5</option></select>
-    <label for="fOrtu">Nama orang tua / wali *</label><input id="fOrtu">
-    <label for="fAlamat">Alamat</label><textarea id="fAlamat" rows="2"></textarea>
-    <label for="fWA">Nomor WhatsApp orang tua / wali *</label><input id="fWA" inputmode="tel" placeholder="08xxxxxxxxxx">
-    <label for="fCatatan">Catatan</label><textarea id="fCatatan" rows="2"></textarea>
-    <button class="btn" id="btnKirim">Kirim via WhatsApp</button>
-    <button class="btn emas" id="btnSalin" type="button">Salin Isi Formulir</button>
-    <p class="catatan" id="statusForm">Halaman ini statis (GitHub Pages) sehingga formulir tidak tersimpan di server; isi formulir diteruskan sebagai pesan WhatsApp ke pengelola, atau disalin untuk dikirim manual.</p>
-  </div>
-</section>
-
-<section id="login-wali">
-  <h2>Login Wali Santri</h2>
-  <p class="sub">Orang tua / wali dapat mengecek data santri, iuran bulanan, dan pembayaran lainnya dengan NIS dan PIN dari madrasah.</p>
-  <div class="kartu">
-    <label for="wNIS">NIS santri</label><input id="wNIS" autocomplete="username" placeholder="Nomor induk santri">
-    <label for="wPIN">PIN</label><input id="wPIN" type="password" autocomplete="current-password" placeholder="PIN dari madrasah">
-    <button class="btn" id="btnLoginWali" type="button">Masuk</button>
-    <p class="catatan" id="statusWali">NIS dan PIN diberikan pengelola madrasah kepada masing-masing wali. Data yang tampil hanya data anak Anda sendiri.</p>
-    <div id="hasilWali"></div>
-  </div>
-</section>
-
-<section id="kontak">
-  <h2>Kontak</h2>
-  <p class="sub">Hubungi pengelola Madrasah Al Anwarussalafiyah.</p>
-  <div class="kartu"><p>Jln. Masjid Jami’ Quraisy, Desa Tanjungsari Timur, Kec. Cikaum, Kab. Subang.<br>Sekretariat: Jl. Heller Raya Tanjungpura, Tanjungsari Timur, Cikaum – Subang.</p></div><div class="placeholder">Nomor WhatsApp dan email madrasah belum diisi — akan dilengkapi pengelola.</div>
 </section>
 
 </main>
 <footer><b>Madrasah Al Anwarussalafiyah</b><br>Menuntut ilmu agama dengan adab, berpegang pada kitab para ulama salaf.</footer>
-
-<script>
-// Nomor WhatsApp pengelola (format 62...), isi bila sudah ada:
-var WA_PENGELOLA = "";
-
-var PELAJARAN = {"Kelas 1A": [["Sabtu", "BTQ, B. Arab", "Bu Eka"], ["Ahad", "BTQ, Tarikh", "Bu Eka"], ["Senin", "BTQ, Tarikh", "Bu Eka"], ["Selasa", "BTQ, Akhlaq", "Bu Lia"], ["Rabu", "BTQ, Tauhid", "Bu Lia"], ["Kamis", "BTQ, Fiqih", "Bu Lia"]], "Kelas 1B": [["Sabtu", "BTQ, Akhlaq", "Bu Atikah"], ["Ahad", "BTQ, B. Arab", "Bu Atikah"], ["Senin", "BTQ, Fiqih", "Bu Atikah"], ["Selasa", "BTQ, Tarikh", "Bu Diyah"], ["Rabu", "BTQ, Fiqih", "Bu Diyah"], ["Kamis", "BTQ, Tauhid", "Bu Diyah"]], "Kelas 2": [["Sabtu", "Al-Qur'an, Fiqih", "Bu Yeyen"], ["Ahad", "BTQ, B. Arab", "Bu Yeyen"], ["Senin", "Al-Qur'an, Tauhid", "Bu Yeyen"], ["Selasa", "BTQ, Fiqih", "Bu Hj. Yuyun"], ["Rabu", "Al-Qur'an, Tarikh", "Bu Hj. Yuyun"], ["Kamis", "BTQ, Akhlaq", "Bu Hj. Yuyun"]], "Kelas 3": [["Sabtu", "Tauhid, Shorof", "Ust. Ahmad Hasan"], ["Ahad", "Shorof, B. Arab", "Ust. Ahmad Hasan"], ["Senin", "Fiqih, B. Arab", "Ust. Ahmad Hasan"], ["Selasa", "Tajwid, Al-Qur'an", "Bu Milah"], ["Rabu", "Tarikh, Al-Qur'an", "Bu Milah"], ["Kamis", "Akhlaq, Al-Qur'an", "Bu Milah"]], "Kelas 4": [["Sabtu", "Tauhid, Ahlaq", "Ust. Budi"], ["Ahad", "Shorof, Fiqih", "Ust. Anas"], ["Senin", "Tarikh, Tarikh", "Ust. Anas"], ["Selasa", "Al-Qur'an, Tajwid", "Ust. Ayip"], ["Rabu", "Hadits, Hadits", "Ust. Ayip"], ["Kamis", "B. Arab, Nahwu", "H. Abu Bakar"]], "Kelas 5": [["Sabtu", "Al-Qur'an, Tajwid", "Ust. Abdulloh"], ["Ahad", "Shorof, Shorof", "Ust. Abdulloh"], ["Senin", "B. Arab, B. Arab", "H. Abu Bakar"], ["Selasa", "Akhlaq, Hadits", "Ust. Muslih"], ["Rabu", "Tauhid, Tarikh", "Ust. Muslih"], ["Kamis", "Nahwu, Fiqih", "Ust. Muslih"]]};
-
-var tabKelas=document.getElementById('tabKelas'), isi=document.getElementById('isiPelajaran');
-function tampilKelas(k){
-  isi.innerHTML=PELAJARAN[k].map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';}).join('');
-  Array.prototype.forEach.call(tabKelas.children,function(b){b.classList.toggle('aktif',b.dataset.k===k);});
-}
-Object.keys(PELAJARAN).forEach(function(k){
-  var b=document.createElement('button');b.textContent=k;b.dataset.k=k;
-  b.onclick=function(){tampilKelas(k);};tabKelas.appendChild(b);
-});
-tampilKelas('Kelas 1A');
-
-
-
-function isiFormulir(){
-  var v=function(id){return document.getElementById(id).value.trim();};
-  if(!v('fNama')||!v('fOrtu')||!v('fWA')){alert('Nama santri, nama orang tua/wali, dan nomor WhatsApp wajib diisi.');return null;}
-  return 'Assalamu\'alaikum, saya mendaftarkan santri baru di Madrasah Al Anwarussalafiyah.\n\n'
-    +'Nama santri: '+v('fNama')+'\nTempat, tanggal lahir: '+v('fLahir')+'\nJenis kelamin: '+v('fJK')
-    +'\nKelas tujuan: '+v('fKelas')+'\nNama orang tua/wali: '+v('fOrtu')+'\nAlamat: '+v('fAlamat')
-    +'\nNomor WhatsApp: '+v('fWA')+'\nCatatan: '+v('fCatatan');
-}
-document.getElementById('btnKirim').onclick=function(){
-  var teks=isiFormulir(); if(!teks) return;
-  if(WA_PENGELOLA){ window.open('https://wa.me/'+WA_PENGELOLA+'?text='+encodeURIComponent(teks),'_blank'); }
-  else{
-    document.getElementById('statusForm').textContent='Nomor WhatsApp pengelola belum diisi di halaman ini. Gunakan tombol Salin Isi Formulir, lalu kirim manual ke pengelola madrasah.';
-    salin(teks);
-  }
-};
-function salin(teks){
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(teks).then(function(){
-      document.getElementById('statusForm').textContent='Isi formulir tersalin. Tempelkan ke WhatsApp pengelola madrasah untuk mengirim pendaftaran.';
-    });
-  }
-}
-
-// Login Wali: URL Apps Script (exec) diisi setelah pengelola deploy Code Login Wali.
-var URL_LOGIN_WALI = "";
-function rupiah(n){return 'Rp'+Number(n||0).toLocaleString('id-ID');}
-document.getElementById('btnLoginWali').onclick=function(){
-  var nis=document.getElementById('wNIS').value.trim(), pin=document.getElementById('wPIN').value.trim(),
-      status=document.getElementById('statusWali'), hasil=document.getElementById('hasilWali');
-  if(!nis||!pin){status.textContent='NIS dan PIN wajib diisi.';return;}
-  if(!URL_LOGIN_WALI){status.textContent='Login wali sedang disiapkan pengelola madrasah. NIS dan PIN akan dibagikan setelah layanan aktif.';return;}
-  status.textContent='Memeriksa...'; hasil.innerHTML='';
-  fetch(URL_LOGIN_WALI+'?aksi=login&nis='+encodeURIComponent(nis)+'&pin='+encodeURIComponent(pin))
-    .then(function(r){return r.json();})
-    .then(function(d){
-      if(!d.ok){status.textContent=d.pesan||'Login gagal.';return;}
-      status.textContent='';
-      var baris=(d.pembayaran||[]).map(function(b){
-        return '<tr><td>'+b.bulan+'</td><td>'+b.jenis+'</td><td>'+rupiah(b.jumlah)+'</td><td><b>'+b.status+'</b></td><td>'+b.tanggalBayar+'</td><td>'+b.keterangan+'</td></tr>';
-      }).join('');
-      hasil.innerHTML='<h3 style="color:var(--hijau)">'+d.nama+' - '+d.kelas+'</h3>'
-        +(baris?'<table><thead><tr><th>Bulan</th><th>Jenis</th><th>Jumlah</th><th>Status</th><th>Tanggal Bayar</th><th>Keterangan</th></tr></thead><tbody>'+baris+'</tbody></table>'
-               :'<p class="catatan">Belum ada data pembayaran.</p>');
-    })
-    .catch(function(){status.textContent='Tidak bisa terhubung. Periksa koneksi internet lalu coba lagi.';});
-};
-
-document.getElementById('btnSalin').onclick=function(){var t=isiFormulir(); if(t) salin(t);};
-</script>
 </body>
 </html>

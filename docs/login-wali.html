@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login Wali — Madrasah Al Anwarussalafiyah</title>
+<meta name="description" content="Login wali santri Madrasah Al Anwarussalafiyah untuk mengecek iuran bulanan dan pembayaran lainnya.">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="apple-touch-icon" href="logo.svg">
+<meta name="theme-color" content="#14532d">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="kecil">
+  <img class="logo" src="logo.svg" alt="Logo Madrasah Al Anwarussalafiyah" width="76" height="76">
+  <p class="arab">مَدْرَسَةُ الْأَنْوَارِ السَّلَفِيَّة</p>
+  <h1>Madrasah Al Anwarussalafiyah</h1>
+  <p>Menuntut ilmu agama dengan adab, berpegang pada kitab para ulama salaf.</p>
+</header>
+<nav>
+  <a href="index.html">Beranda</a><a href="profil.html">Profil</a><a href="pengurus.html">Pengurus & Guru</a><a href="jadwal.html">Jadwal Pelajaran</a><a href="siswa.html">Siswa</a><a href="ppdb.html">PPDB</a><a href="login-wali.html" class="aktif">Login Wali</a><a href="kontak.html">Kontak</a>
+</nav>
+<main>
+
+<section id="login-wali">
+  <h2>Login Wali Santri</h2>
+  <p class="sub">Orang tua / wali dapat mengecek data santri, iuran bulanan, dan pembayaran lainnya dengan NIS dan PIN dari madrasah.</p>
+  <div class="kartu">
+    <label for="wNIS">NIS santri</label><input id="wNIS" autocomplete="username" placeholder="Nomor induk santri">
+    <label for="wPIN">PIN</label><input id="wPIN" type="password" autocomplete="current-password" placeholder="PIN dari madrasah">
+    <button class="btn" id="btnLoginWali" type="button">Masuk</button>
+    <p class="catatan" id="statusWali">NIS dan PIN diberikan pengelola madrasah kepada masing-masing wali. Data yang tampil hanya data anak Anda sendiri.</p>
+    <div id="hasilWali"></div>
+  </div>
+</section>
+
+</main>
+<footer><b>Madrasah Al Anwarussalafiyah</b><br>Menuntut ilmu agama dengan adab, berpegang pada kitab para ulama salaf.</footer>
+
+<script>
+// Login Wali: URL Apps Script (exec) diisi setelah pengelola deploy Code Login Wali.
+var URL_LOGIN_WALI = "";
+function rupiah(n){return 'Rp'+Number(n||0).toLocaleString('id-ID');}
+document.getElementById('btnLoginWali').onclick=function(){
+  var nis=document.getElementById('wNIS').value.trim(), pin=document.getElementById('wPIN').value.trim(),
+      status=document.getElementById('statusWali'), hasil=document.getElementById('hasilWali');
+  if(!nis||!pin){status.textContent='NIS dan PIN wajib diisi.';return;}
+  if(!URL_LOGIN_WALI){status.textContent='Login wali sedang disiapkan pengelola madrasah. NIS dan PIN akan dibagikan setelah layanan aktif.';return;}
+  status.textContent='Memeriksa...'; hasil.innerHTML='';
+  fetch(URL_LOGIN_WALI+'?aksi=login&nis='+encodeURIComponent(nis)+'&pin='+encodeURIComponent(pin))
+    .then(function(r){return r.json();})
+    .then(function(d){
+      if(!d.ok){status.textContent=d.pesan||'Login gagal.';return;}
+      status.textContent='';
+      var baris=(d.pembayaran||[]).map(function(b){
+        return '<tr><td>'+b.bulan+'</td><td>'+b.jenis+'</td><td>'+rupiah(b.jumlah)+'</td><td><b>'+b.status+'</b></td><td>'+b.tanggalBayar+'</td><td>'+b.keterangan+'</td></tr>';
+      }).join('');
+      hasil.innerHTML='<h3 style="color:var(--hijau)">'+d.nama+' - '+d.kelas+'</h3>'
+        +(baris?'<table><thead><tr><th>Bulan</th><th>Jenis</th><th>Jumlah</th><th>Status</th><th>Tanggal Bayar</th><th>Keterangan</th></tr></thead><tbody>'+baris+'</tbody></table>'
+               :'<p class="catatan">Belum ada data pembayaran.</p>');
+    })
+    .catch(function(){status.textContent='Tidak bisa terhubung. Periksa koneksi internet lalu coba lagi.';});
+};
+</script>
+</body>
+</html>
