@@ -15,13 +15,14 @@ header{position:relative;background:linear-gradient(160deg,#0f4426,var(--hijau2)
 header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,transparent,var(--emas),var(--emas-terang),var(--emas),transparent)}
 html[data-tema="gelap"] header{background:linear-gradient(160deg,#0b2e1a,#14532d)}
 header .arab{font-family:"Amiri Quran",serif;font-size:clamp(2rem,7vw,2.6rem);line-height:1.9;color:var(--emas-terang);text-shadow:0 2px 12px rgba(0,0,0,.4);margin:0}
-header h1{margin:2px auto 0;max-width:640px;font-size:clamp(.95rem,3vw,1.1rem);font-weight:600;line-height:1.35;letter-spacing:.14em;text-wrap:balance}
-header h1 span{display:block;margin-top:2px;font-size:clamp(1.3rem,4.6vw,1.65rem);font-weight:800;letter-spacing:.01em}
+header h1{margin:2px auto 0;max-width:640px;line-height:1.35;text-wrap:balance}
+header h1 .judul-kecil{display:block;font-size:clamp(.95rem,3vw,1.1rem);font-weight:600;letter-spacing:.14em}
+header h1 .judul-besar{display:block;margin-top:2px;font-size:clamp(1.3rem,4.6vw,1.65rem);font-weight:800;letter-spacing:.01em}
 header p{margin:10px auto 0;max-width:600px;color:#d9f2e2;font-size:.97rem;text-wrap:balance}
 header.kecil{padding:clamp(18px,4vw,28px) var(--sisi) clamp(16px,3.5vw,24px)}
 header.kecil .arab{font-size:clamp(1.7rem,6vw,2.1rem)}
-header.kecil h1{font-size:clamp(.88rem,2.8vw,1rem)}
-header.kecil h1 span{font-size:clamp(1.15rem,4vw,1.4rem)}
+header.kecil h1 .judul-kecil{font-size:clamp(.88rem,2.8vw,1rem)}
+header.kecil h1 .judul-besar{font-size:clamp(1.15rem,4vw,1.4rem)}
 
 /* Bar atas: logo Beranda, Menu, Pengaturan, Login paling kanan */
 .bar-atas{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px;padding:10px max(var(--sisi),calc((100% - var(--lebar))/2 + var(--sisi)));background:var(--kartu);border-bottom:1px solid var(--garis);box-shadow:0 2px 12px rgba(20,83,45,.08)}
@@ -125,3 +126,9 @@ footer b{color:#fff}
 .wa-pilihan a{display:block;padding:10px 8px;border-radius:10px;text-decoration:none;color:inherit}
 .wa-pilihan a:hover{background:rgba(37,211,102,.14)}
 .wa-pilihan small{display:block;opacity:.75}
+
+/* Bar atas simetris di semua lebar layar, termasuk mode desktop di HP */
+@media(min-width:561px){
+.bar-atas .tombol-logo,.bar-atas .tombol-icon{width:48px;height:48px;flex:0 0 48px;border-radius:50%;padding:0}
+.bar-atas .tombol-icon span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
