@@ -72,13 +72,13 @@
   });
 })();
 
-/* Tanggal kecil di Beranda: tgl-bln-tahun Masehi / tgl-bln-tahun Hijriyah.
-   Nomor tanggal bisa diklik untuk memilih tanggal lain pada bulan yang sama. */
+/* Tanggalan Hijriyah di Beranda: sebulan, bisa diklik dan pindah tanggal/bulan */
 (function () {
-  var wadah = document.getElementById("tanggal-kecil");
+  var wadah = document.getElementById("kalender-hijriyah");
   if (!wadah) return;
   var BULAN_H = ["Muharram","Safar","Rabiul Awal","Rabiul Akhir","Jumadil Awal","Jumadil Akhir","Rajab","Sya'ban","Ramadan","Syawal","Zulkaidah","Zulhijah"];
   var BULAN_M = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+  var HARI = ["Ahad","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
   var fmt = null;
   try { fmt = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { day: "numeric", month: "numeric", year: "numeric" }); }
   catch (e) { fmt = new Intl.DateTimeFormat("en-u-ca-islamic", { day: "numeric", month: "numeric", year: "numeric" }); }
@@ -89,99 +89,67 @@
     return { hari: o.day, bulan: o.month, tahun: o.year };
   }
   function geser(tgl, hari) {
-    return new Date(tgl.getFullYear(), tgl.getMonth(), tgl.getDate() + hari);
+    var d = new Date(tgl.getFullYear(), tgl.getMonth(), tgl.getDate() + hari);
+    return d;
   }
-  function awalBulanHijriyah(tgl) { return geser(tgl, -(hijri(tgl).hari - 1)); }
-  function jumlahHariHijriyah(tgl) {
-    var awal = awalBulanHijriyah(tgl);
-    var awalBerikut = awalBulanHijriyah(geser(awal, 32));
-    return Math.round((awalBerikut - awal) / 86400000);
+  function awalBulan(tgl) { return geser(tgl, -(hijri(tgl).hari - 1)); }
+  function samaHari(a, b) {
+    return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
   }
 
   var hariIni = new Date(); hariIni.setHours(0, 0, 0, 0);
   var terpilih = new Date(hariIni);
-  var pilihanTerbuka = null; /* "masehi" | "hijriyah" | null */
+  var awalTampil = awalBulan(terpilih);
 
-  var elTglM = document.getElementById("tk-tgl-masehi");
-  var elBlnM = document.getElementById("tk-bln-masehi");
-  var elThnM = document.getElementById("tk-thn-masehi");
-  var elTglH = document.getElementById("tk-tgl-hijriyah");
-  var elBlnH = document.getElementById("tk-bln-hijriyah");
-  var elThnH = document.getElementById("tk-thn-hijriyah");
-  var elPilihan = document.getElementById("tk-pilihan");
-  var elJudulPilihan = document.getElementById("tk-pilihan-judul");
-  var elGrid = document.getElementById("tk-grid");
+  var elBulan = document.getElementById("kh-bulan");
+  var elTerpilih = document.getElementById("kh-terpilih");
+  var elGrid = document.getElementById("kh-grid");
 
-  function gambarPilihan() {
-    var h = hijri(terpilih);
-    var jenis = pilihanTerbuka;
-    elTglM.setAttribute("aria-expanded", jenis === "masehi" ? "true" : "false");
-    elTglH.setAttribute("aria-expanded", jenis === "hijriyah" ? "true" : "false");
-    elPilihan.hidden = !jenis;
-    if (!jenis) { elGrid.innerHTML = ""; return; }
-
-    var jumlah, aktif;
-    if (jenis === "masehi") {
-      jumlah = new Date(terpilih.getFullYear(), terpilih.getMonth() + 1, 0).getDate();
-      aktif = terpilih.getDate();
-      elJudulPilihan.textContent = "Pilih tanggal Masehi — " + BULAN_M[terpilih.getMonth()] + " " + terpilih.getFullYear();
-    } else {
-      jumlah = jumlahHariHijriyah(terpilih);
-      aktif = h.hari;
-      elJudulPilihan.textContent = "Pilih tanggal Hijriyah — " + BULAN_H[h.bulan - 1] + " " + h.tahun;
-    }
+  function gambar() {
+    var hAwal = hijri(awalTampil);
+    var awalBerikut = awalBulan(geser(awalTampil, 32));
+    var jumlahHari = Math.round((awalBerikut - awalTampil) / 86400000);
+    elBulan.textContent = BULAN_H[hAwal.bulan - 1] + " " + hAwal.tahun + " H";
+    var hPilih = hijri(terpilih);
+    elTerpilih.textContent = HARI[terpilih.getDay()] + ", " + hPilih.hari + " " + BULAN_H[hPilih.bulan - 1] + " " + hPilih.tahun + " H / " +
+      terpilih.getDate() + " " + BULAN_M[terpilih.getMonth()] + " " + terpilih.getFullYear() + " M";
     elGrid.innerHTML = "";
-    for (var t = 1; t <= jumlah; t++) {
-      (function (tgl) {
+    var kosong = awalTampil.getDay();
+    for (var i = 0; i < kosong; i++) {
+      var sp = document.createElement("span"); sp.className = "kh-kosong"; elGrid.appendChild(sp);
+    }
+    for (var t = 1; t <= jumlahHari; t++) {
+      (function (tglH) {
+        var tglM = geser(awalTampil, tglH - 1);
         var b = document.createElement("button");
         b.type = "button";
-        b.textContent = tgl;
-        b.setAttribute("aria-label", "Tanggal " + tgl + " " + (jenis === "masehi" ? "Masehi" : "Hijriyah"));
-        if (tgl === aktif) { b.classList.add("terpilih"); b.setAttribute("aria-pressed", "true"); }
-        b.addEventListener("click", function () {
-          if (jenis === "masehi") {
-            terpilih = new Date(terpilih.getFullYear(), terpilih.getMonth(), tgl);
-          } else {
-            terpilih = geser(awalBulanHijriyah(terpilih), tgl - 1);
-          }
-          pilihanTerbuka = null;
-          gambar();
-        });
+        b.innerHTML = tglH + "<small>" + tglM.getDate() + " " + BULAN_M[tglM.getMonth()].slice(0, 3) + "</small>";
+        b.setAttribute("aria-label", tglH + " " + BULAN_H[hAwal.bulan - 1] + " " + hAwal.tahun + " Hijriyah, " +
+          tglM.getDate() + " " + BULAN_M[tglM.getMonth()] + " " + tglM.getFullYear() + " Masehi");
+        if (samaHari(tglM, hariIni)) b.classList.add("hari-ini");
+        if (samaHari(tglM, terpilih)) { b.classList.add("terpilih"); b.setAttribute("aria-pressed", "true"); }
+        b.addEventListener("click", function () { terpilih = tglM; gambar(); });
         elGrid.appendChild(b);
       })(t);
     }
   }
-
-  function gambar() {
-    var h = hijri(terpilih);
-    elTglM.textContent = terpilih.getDate();
-    elBlnM.textContent = BULAN_M[terpilih.getMonth()];
-    elThnM.textContent = terpilih.getFullYear();
-    elTglH.textContent = h.hari;
-    elBlnH.textContent = BULAN_H[h.bulan - 1];
-    elThnH.textContent = h.tahun;
-    gambarPilihan();
-  }
-
-  elTglM.addEventListener("click", function () {
-    pilihanTerbuka = pilihanTerbuka === "masehi" ? null : "masehi";
-    gambarPilihan();
+  document.getElementById("kh-sebelum").addEventListener("click", function () {
+    awalTampil = awalBulan(geser(awalTampil, -1)); gambar();
   });
-  elTglH.addEventListener("click", function () {
-    pilihanTerbuka = pilihanTerbuka === "hijriyah" ? null : "hijriyah";
-    gambarPilihan();
+  document.getElementById("kh-sesudah").addEventListener("click", function () {
+    awalTampil = awalBulan(geser(awalTampil, 32)); gambar();
   });
-  document.getElementById("tk-sebelum").addEventListener("click", function () {
-    terpilih = geser(terpilih, -1); gambar();
+  document.getElementById("kh-ke-hari-ini").addEventListener("click", function () {
+    terpilih = new Date(hariIni); awalTampil = awalBulan(terpilih); gambar();
   });
-  document.getElementById("tk-sesudah").addEventListener("click", function () {
-    terpilih = geser(terpilih, 1); gambar();
-  });
-  document.getElementById("tk-ke-hari-ini").addEventListener("click", function () {
-    terpilih = new Date(hariIni); pilihanTerbuka = null; gambar();
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && pilihanTerbuka) { pilihanTerbuka = null; gambarPilihan(); }
-  });
+  var sentuhX = null;
+  wadah.addEventListener("touchstart", function (e) { sentuhX = e.changedTouches[0].clientX; }, { passive: true });
+  wadah.addEventListener("touchend", function (e) {
+    if (sentuhX === null) return;
+    var dx = e.changedTouches[0].clientX - sentuhX; sentuhX = null;
+    if (dx > 48) { awalTampil = awalBulan(geser(awalTampil, -1)); gambar(); }
+    else if (dx < -48) { awalTampil = awalBulan(geser(awalTampil, 32)); gambar(); }
+  }, { passive: true });
   gambar();
 })();
+
