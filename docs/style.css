@@ -133,3 +133,41 @@ footer b{color:#fff}
 .bar-atas .tombol-logo,.bar-atas .tombol-icon{width:48px;height:48px;flex:0 0 48px;border-radius:50%;padding:0}
 .bar-atas .tombol-icon span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 }
+
+/* Tanggalan Hijriyah (Beranda, di bawah Papan Info) */
+.kalender-hijriyah{background:var(--kartu);border:1px solid var(--garis);border-top:4px solid var(--emas);border-radius:16px;padding:clamp(14px,3.5vw,20px);margin:0 0 16px;box-shadow:var(--bayangan)}
+.kh-kepala{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.kh-judul{text-align:center;flex:1;min-width:0}
+.kh-judul span{display:block;color:var(--hijau);font-weight:800;font-size:1.08rem;line-height:1.3}
+.kh-judul small{display:block;color:var(--redup);font-size:.88rem;margin-top:2px}
+.kh-nav{width:44px;height:44px;flex:0 0 44px;border:1px solid var(--garis);background:var(--kartu);color:var(--hijau);border-radius:50%;font-size:1.5rem;line-height:1;cursor:pointer}
+.kh-nav:hover{border-color:var(--emas)}
+.kh-hari,.kh-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.kh-hari span{text-align:center;font-size:.78rem;font-weight:700;color:var(--redup);padding:2px 0 6px}
+.kh-grid button{position:relative;border:1px solid transparent;background:var(--latar);color:var(--teks);border-radius:12px;min-height:52px;padding:6px 2px 14px;font:inherit;font-weight:700;font-size:1rem;cursor:pointer}
+.kh-grid button:hover{border-color:var(--emas)}
+.kh-grid button small{position:absolute;left:0;right:0;bottom:4px;font-size:.68rem;font-weight:600;color:var(--redup)}
+.kh-grid button.hari-ini{border-color:var(--emas);box-shadow:inset 0 0 0 1px var(--emas)}
+.kh-grid button.terpilih{background:var(--hijau);color:#fff}
+html[data-tema="gelap"] .kh-grid button.terpilih{background:#166534}
+.kh-grid button.terpilih small{color:#f3d97b}
+.kh-kosong{visibility:hidden}
+.kh-kaki{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:.85rem;color:var(--redup)}
+.kh-hari-ini{border:1px solid var(--emas);background:transparent;color:var(--hijau);font:inherit;font-weight:700;font-size:.88rem;padding:8px 16px;border-radius:999px;cursor:pointer;min-height:40px;flex:0 0 auto}
+.kh-hari-ini:hover{background:#fffaf0}
+html[data-tema="gelap"] .kh-hari-ini:hover{background:#2a2410}
+@media(max-width:420px){.kh-grid button{min-height:46px;font-size:.95rem}.kh-hari span{font-size:.7rem}}
+
+/* Tanggalan Hijriyah + Waktu Istiwa berdampingan */
+.kh-wrap{display:grid;grid-template-columns:minmax(0,1fr) 248px;gap:16px;align-items:start;margin:0 0 16px}
+.kh-wrap .kalender-hijriyah{margin:0}
+.waktu-istiwa{background:linear-gradient(160deg,#0f4426,var(--hijau2));color:#eafff1;border:1px solid var(--garis);border-top:4px solid var(--emas);border-radius:16px;padding:clamp(14px,3.5vw,20px);box-shadow:var(--bayangan);text-align:center}
+html[data-tema="gelap"] .waktu-istiwa{background:linear-gradient(160deg,#0b2e1a,#14532d)}
+.wi-label{margin:0;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.82rem;color:var(--emas-terang)}
+.wi-jam{margin:6px 0 4px;font-size:2.15rem;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums;color:#fff}
+.wi-wilayah{margin:0;font-weight:700}
+.wi-koordinat{margin:2px 0 0;font-size:.85rem;color:#c9ecd4}
+.wi-catatan{margin:10px 0 0;font-size:.83rem;color:#c9ecd4}
+.wi-tombol{margin-top:12px;color:var(--emas-terang)}
+.wi-tombol:hover{background:rgba(243,217,123,.14)}
+@media(max-width:720px){.kh-wrap{grid-template-columns:1fr}.wi-jam{font-size:1.9rem}}

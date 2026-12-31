@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Siswa — Madrasah Al Anwarussalafiyah</title>
-<meta name="description" content="Jumlah siswa Madrasah Al Anwarussalafiyah tahun pelajaran 2026–2027 dan template Juara Kelas.">
+<title>Daftar Siswa — Madrasah Al Anwarussalafiyah</title>
+<meta name="description" content="Daftar siswa Madrasah: jumlah siswa per kelas Al Anwarussalafiyah tahun pelajaran 2026–2027 dan template Juara Kelas.">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="apple-touch-icon" href="logo.svg">
 <meta name="theme-color" content="#14532d">
@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261231c">
+<link rel="stylesheet" href="style.css?v=20261231d">
 </head>
 <body>
 <header class="kecil">
@@ -24,7 +24,7 @@
   <button class="tombol-icon" id="tombol-menu" type="button" aria-label="Menu" title="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="menu-dropdown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg><span>Menu</span></button>
   <a class="tombol-icon tombol-login" href="login-wali.html" aria-label="Login Wali" title="Login Wali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg><span>Login</span></a>
   <button class="tombol-icon tombol-atur" id="tombol-atur" type="button" aria-label="Pengaturan" title="Pengaturan" aria-haspopup="true" aria-expanded="false" aria-controls="panel-atur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="sr">Pengaturan</span></button>
-  <nav class="dropdown" id="menu-dropdown" aria-label="Menu utama" hidden><a href="index.html">Beranda</a><a href="profil.html">Profil</a><a href="pengurus.html">Pengurus & Guru</a><a href="jadwal.html">Pelajaran</a><a href="siswa.html" class="aktif" aria-current="page">Siswa</a><a href="ppdb.html">PPDB</a><a href="kontak.html">Kontak</a></nav>
+  <nav class="dropdown" id="menu-dropdown" aria-label="Menu utama" hidden><a href="index.html">Beranda</a><a href="profil.html">Profil</a><a href="pengurus.html">Pengurus dan Pengajar</a><a href="jadwal.html">Materi Pelajaran</a><a href="siswa.html" class="aktif" aria-current="page">Daftar Siswa</a><a href="ppdb.html">PPDB</a><a href="kontak.html">Kontak</a></nav>
   <div class="dropdown panel-atur" id="panel-atur" role="group" aria-label="Pengaturan tampilan" hidden>
     <h2 class="judul-atur">Pengaturan</h2>
     <p class="label-atur">Mode tampilan</p>
@@ -39,7 +39,7 @@
 <main>
 
 <section id="siswa">
-  <h2>Jumlah Siswa</h2>
+  <h2>Daftar Siswa</h2>
   <p class="sub">Siswa Madrasah Al Anwarussalafiyah tahun pelajaran 2026–2027.</p>
   <table><thead><tr><th>Kelas</th><th>Jumlah Siswa</th></tr></thead><tbody>
     <tr><td>Kelas 1A</td><td>45</td></tr>
@@ -68,6 +68,6 @@
 </main>
 <footer><b>Madrasah Al Anwarussalafiyah</b><br>Menuntut ilmu agama dengan adab, berpegang pada kitab para ulama salaf.</footer>
 <details class="wa-wrap"><summary class="tombol-wa" aria-label="Hubungi Admin via WhatsApp" title="Hubungi Admin"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg><span>Hubungi Admin</span></summary><div class="wa-pilihan"><p>Hubungi Admin</p><a href="https://wa.me/6282319869229?text=Assalamu%27alaikum%20Admin%20Madrasah%20Al%20Anwarussalafiyah" target="_blank" rel="noopener">Bu Milah<small>+62 823-1986-9229</small></a><a href="https://wa.me/6285317009117?text=Assalamu%27alaikum%20Admin%20Madrasah%20Al%20Anwarussalafiyah" target="_blank" rel="noopener">Hj. Yuyun<small>+62 853-1700-9117</small></a><a href="https://wa.me/6285224848608?text=Assalamu%27alaikum%20Admin%20Madrasah%20Al%20Anwarussalafiyah" target="_blank" rel="noopener">Hj. Yeyen<small>+62 852-2484-8608</small></a><a href="https://wa.me/6282320892208?text=Assalamu%27alaikum%20Admin%20Madrasah%20Al%20Anwarussalafiyah" target="_blank" rel="noopener">Ust. Muslih<small>+62 823-2089-2208</small></a></div></details>
-<script src="app.js?v=20261231c" defer></script>
+<script src="app.js?v=20261231d" defer></script>
 </body>
 </html>
