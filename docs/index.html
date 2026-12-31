@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261231d">
+<link rel="stylesheet" href="style.css?v=20261231e">
 </head>
 <body>
 <header>
@@ -48,25 +48,18 @@
   <section class="papan-info" aria-labelledby="judul-papan-info">
     <h2 id="judul-papan-info">Papan Info Madrasah</h2>
     <p class="sub">Pemberitahuan, event, dan info terbaru dari madrasah.</p>
-    <div class="kh-wrap">
-    <div class="kalender-hijriyah" id="kalender-hijriyah" aria-label="Tanggalan Hijriyah">
-      <div class="kh-kepala">
-        <button type="button" class="kh-nav" id="kh-sebelum" aria-label="Bulan Hijriyah sebelumnya" title="Bulan sebelumnya">&#8249;</button>
-        <div class="kh-judul"><span id="kh-bulan">Tanggalan Hijriyah</span><small id="kh-terpilih"></small></div>
-        <button type="button" class="kh-nav" id="kh-sesudah" aria-label="Bulan Hijriyah berikutnya" title="Bulan berikutnya">&#8250;</button>
+    <div class="tanggal-kecil" id="tanggal-kecil" aria-label="Tanggal Masehi dan Hijriyah">
+      <div class="tk-baris">
+        <button type="button" class="tk-nav" id="tk-sebelum" aria-label="Tanggal sebelumnya" title="Tanggal sebelumnya">&#8249;</button>
+        <p class="tk-format" aria-live="polite"><span class="tk-satu"><button type="button" class="tk-angka" id="tk-tgl-masehi" aria-label="Ubah tanggal Masehi" aria-expanded="false" aria-controls="tk-pilihan" title="Klik untuk mengubah tanggal">31</button>-<span id="tk-bln-masehi">Desember</span>-<span id="tk-thn-masehi">2026</span> Masehi</span> <span class="tk-garis">/</span> <span class="tk-satu"><button type="button" class="tk-angka" id="tk-tgl-hijriyah" aria-label="Ubah tanggal Hijriyah" aria-expanded="false" aria-controls="tk-pilihan" title="Klik untuk mengubah tanggal">22</button>-<span id="tk-bln-hijriyah">Rajab</span>-<span id="tk-thn-hijriyah">1448</span> Hijriyah</span></p>
+        <button type="button" class="tk-nav" id="tk-sesudah" aria-label="Tanggal berikutnya" title="Tanggal berikutnya">&#8250;</button>
+        <button type="button" class="tk-hari-ini" id="tk-ke-hari-ini">Hari Ini</button>
       </div>
-      <div class="kh-hari" aria-hidden="true"><span>Ahad</span><span>Senin</span><span>Selasa</span><span>Rabu</span><span>Kamis</span><span>Jumat</span><span>Sabtu</span></div>
-      <div class="kh-grid" id="kh-grid"></div>
-      <div class="kh-kaki"><button type="button" class="kh-hari-ini" id="kh-ke-hari-ini">Hari Ini</button><span>Ketuk tanggal untuk pindah; angka kecil tanggal Masehi.</span></div>
-    </div>
-    <div class="waktu-istiwa" aria-label="Waktu istiwa wilayah pengguna">
-      <p class="wi-label">Waktu Istiwa</p>
-      <p class="wi-jam" id="wi-jam">--:--:--</p>
-      <p class="wi-wilayah" id="wi-wilayah">Tanjungsari Timur, Cikaum, Subang</p>
-      <p class="wi-koordinat" id="wi-koordinat">6,38&deg; LS &middot; 107,77&deg; BT</p>
-      <p class="wi-catatan">Pukul 12.00 istiwa = matahari tepat di tengah langit (zawal). <span id="wi-selisih"></span></p>
-      <button type="button" class="kh-hari-ini wi-tombol" id="wi-lokasi">Gunakan Lokasi Saya</button>
-    </div>
+      <div class="tk-pilihan" id="tk-pilihan" hidden>
+        <p class="tk-pilihan-judul" id="tk-pilihan-judul"></p>
+        <div class="tk-grid" id="tk-grid"></div>
+      </div>
+      <p class="tk-petunjuk">Klik nomor tanggal untuk mengubahnya.</p>
     </div>
     <!-- PAPAN INFO: admin mengedit lewat WhatsApp ke Muse; Muse memperbarui daftar pengumuman di bawah ini lalu push ke GitHub. -->
     <article class="pengumuman">
@@ -119,6 +112,6 @@
 </main>
 <footer><b>Madrasah Al Anwarussalafiyah</b><br>Menuntut ilmu agama dengan adab, berpegang pada kitab para ulama salaf.</footer>
 <details class="wa-wrap"><summary class="tombol-wa" aria-label="Hubungi Admin via WhatsApp" title="Hubungi Admin"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg><span>Hubungi Admin</span></summary><div class="wa-pilihan"><p>Hubungi Admin</p><a href="https://wa.me/6282319869229?text=Assalamu%27alaikum%20Admin%20Madrasah%20Al%20Anwarussalafiyah" target="_blank" rel="noopener">Bu Milah<small>+62 823-1986-9229</small></a><a href="https://wa.me/6285317009117?text=Assalamu%27alaikum%20Admin%20Madrasah%20Al%20Anwarussalafiyah" target="_blank" rel="noopener">Hj. Yuyun<small>+62 853-1700-9117</small></a><a href="https://wa.me/6285224848608?text=Assalamu%27alaikum%20Admin%20Madrasah%20Al%20Anwarussalafiyah" target="_blank" rel="noopener">Hj. Yeyen<small>+62 852-2484-8608</small></a><a href="https://wa.me/6282320892208?text=Assalamu%27alaikum%20Admin%20Madrasah%20Al%20Anwarussalafiyah" target="_blank" rel="noopener">Ust. Muslih<small>+62 823-2089-2208</small></a></div></details>
-<script src="app.js?v=20261231d" defer></script>
+<script src="app.js?v=20261231e" defer></script>
 </body>
 </html>
