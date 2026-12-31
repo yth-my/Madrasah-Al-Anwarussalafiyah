@@ -87,3 +87,8 @@ html[data-tema="gelap"] #menu-dropdown a.aktif{background:#166534}
 html[data-tema="gelap"] .pilihan button.aktif{background:#166534}
 .catatan-atur{font-size:.82rem;color:var(--redup);margin:14px 0 0}
 @media(max-width:420px){.tombol-icon span{display:none}.tombol-icon{padding:10px 12px}.tombol-icon .sr{display:block}}
+
+/* Khot Arab mewah untuk nama madrasah */
+header .arab{font-family:"Amiri Quran","Scheherazade New",serif;font-size:2.35rem;line-height:1.9;color:#f3d97b;text-shadow:0 2px 10px rgba(0,0,0,.35);margin:0 0 2px}
+header.kecil .arab{font-size:1.9rem}
+@media(max-width:560px){header .arab{font-size:2rem}header.kecil .arab{font-size:1.7rem}}
