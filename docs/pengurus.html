@@ -8,18 +8,32 @@
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="apple-touch-icon" href="logo.svg">
 <meta name="theme-color" content="#14532d">
+<script>try{var p=JSON.parse(localStorage.getItem("madrasah-pengaturan")||"{}");var d=document.documentElement;if(p.tema)d.dataset.tema=p.tema;if(p.font)d.dataset.font=p.font;if(p.jenis)d.dataset.jenis=p.jenis;}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="kecil">
-  <img class="logo" src="logo.svg" alt="Logo Madrasah Al Anwarussalafiyah" width="76" height="76">
   <p class="arab">مَدْرَسَةُ الْأَنْوَارِ السَّلَفِيَّة</p>
   <h1>Madrasah Al Anwarussalafiyah</h1>
   <p>Menuntut ilmu agama dengan adab, berpegang pada kitab para ulama salaf.</p>
 </header>
-<nav>
-  <a href="index.html">Beranda</a><a href="profil.html">Profil</a><a href="pengurus.html" class="aktif">Pengurus & Guru</a><a href="jadwal.html">Jadwal Pelajaran</a><a href="siswa.html">Siswa</a><a href="ppdb.html">PPDB</a><a href="login-wali.html">Login Wali</a><a href="kontak.html">Kontak</a>
-</nav>
+<div class="bar-atas">
+  <a class="tombol-logo" href="index.html" aria-label="Beranda" title="Beranda"><img src="logo.svg" alt="Logo Madrasah Al Anwarussalafiyah" width="44" height="44"></a>
+  <button class="tombol-icon" id="tombol-menu" type="button" aria-label="Menu" title="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="menu-dropdown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg><span>Menu</span></button>
+  <button class="tombol-icon tombol-atur" id="tombol-atur" type="button" aria-label="Pengaturan" title="Pengaturan" aria-haspopup="true" aria-expanded="false" aria-controls="panel-atur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="sr">Pengaturan</span></button>
+  <a class="tombol-icon" href="login-wali.html" aria-label="Login Wali" title="Login Wali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg><span>Login</span></a>
+  <nav class="dropdown" id="menu-dropdown" aria-label="Menu utama" hidden><a href="index.html">Beranda</a><a href="profil.html">Profil</a><a href="pengurus.html" class="aktif" aria-current="page">Pengurus & Guru</a><a href="jadwal.html">Jadwal Pelajaran</a><a href="siswa.html">Siswa</a><a href="ppdb.html">PPDB</a><a href="login-wali.html">Login Wali</a><a href="kontak.html">Kontak</a></nav>
+  <div class="dropdown panel-atur" id="panel-atur" role="group" aria-label="Pengaturan tampilan" hidden>
+    <h2 class="judul-atur">Pengaturan</h2>
+    <p class="label-atur">Mode tampilan</p>
+    <div class="pilihan" data-atur="tema"><button type="button" data-nilai="terang">Terang</button><button type="button" data-nilai="gelap">Gelap</button></div>
+    <p class="label-atur">Ukuran huruf</p>
+    <div class="pilihan" data-atur="font"><button type="button" data-nilai="kecil">Kecil</button><button type="button" data-nilai="sedang">Sedang</button><button type="button" data-nilai="besar">Besar</button></div>
+    <p class="label-atur">Jenis huruf</p>
+    <div class="pilihan" data-atur="jenis"><button type="button" data-nilai="standar">Standar</button><button type="button" data-nilai="serif">Serif</button></div>
+    <p class="catatan-atur">Pengaturan tersimpan di perangkat ini.</p>
+  </div>
+</div>
 <main>
 
 <section id="pengurus">
@@ -42,5 +56,6 @@
 
 </main>
 <footer><b>Madrasah Al Anwarussalafiyah</b><br>Menuntut ilmu agama dengan adab, berpegang pada kitab para ulama salaf.</footer>
+<script src="app.js" defer></script>
 </body>
 </html>
